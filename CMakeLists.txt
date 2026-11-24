@@ -253,7 +253,7 @@ FetchContent_MakeAvailable(nlohmann_json)
 FetchContent_Declare(
     mongoose
     GIT_REPOSITORY https://github.com/cesanta/mongoose.git
-    GIT_TAG 7.23
+    GIT_TAG 7.24
 )
 FetchContent_MakeAvailable(mongoose)
 
