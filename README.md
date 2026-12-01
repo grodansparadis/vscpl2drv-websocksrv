@@ -7,7 +7,7 @@
 [![Raspberry Pi 32-bit build](https://github.com/grodansparadis/vscpl2drv-websocksrv/actions/workflows/raspberry-pi-32-build-status.yml/badge.svg)](https://github.com/grodansparadis/vscpl2drv-websocksrv/actions/workflows/raspberry-pi-32-build-status.yml)
 [![Raspberry Pi 64-bit build](https://github.com/grodansparadis/vscpl2drv-websocksrv/actions/workflows/raspberry-pi-64-build-status.yml/badge.svg)](https://github.com/grodansparadis/vscpl2drv-websocksrv/actions/workflows/raspberry-pi-64-build-status.yml)
 
-<img src="https://vscp.org/images/logo.png" width="100">
+<img src="./logo.png" width="100">
 
 
   * **Available for**: Linux (Including Raspberry Pi 32/64-bit), Windows, MacOS
