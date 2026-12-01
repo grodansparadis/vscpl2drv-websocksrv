@@ -7,6 +7,8 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 ## Unreleased
 
+- macOS: no .dmg any more (it came out empty); the .tar.gz is the macOS package
+
 ## v2026.12.4 - 2026-12-01
 
 - Packages: the Linux packages are built on Ubuntu 22.04 (they install and load on Debian 12 and Ubuntu 22.04/24.04), the Raspberry Pi builds make .deb packages (32 and 64 bit), the .deb depends on the runtime libraries the driver needs (it depended on libexpat-dev and libssl-dev), Linux files go under /usr, and every package has its platform in its name. CI uploads only the packages (the macOS artifact was 21 GB: it took every matching file under build/)

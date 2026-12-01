@@ -578,9 +578,10 @@ jobs:
       working-directory: ${{github.workspace}}/build
       shell: bash
       run: |
-        cpack -G TGZ . || echo "TGZ package creation failed or not configured"
-        cpack -G DragNDrop . || echo "DragNDrop package creation failed or not configured"
-        ls -la *.dmg *.tar.gz *.tgz 2>/dev/null || echo "No packages generated"
+        # No .dmg: CPack's disk image came out empty with this install layout
+        # (absolute /var/lib/vscp paths); the .tar.gz is the macOS package
+        cpack -G TGZ .
+        ls -la *.tar.gz
 
     # Upload artifacts
     - name: Write SHA256SUMS
