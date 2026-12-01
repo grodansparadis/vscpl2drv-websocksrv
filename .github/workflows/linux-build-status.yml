@@ -12,6 +12,6 @@ jobs:
   status:
     uses: ./.github/workflows/platform-build-status.yml
     with:
-      job-name: "build (ubuntu-latest)"
+      job-name: "build (ubuntu-22.04)"
     permissions:
       actions: read
