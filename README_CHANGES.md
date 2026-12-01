@@ -7,6 +7,8 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 ## Unreleased
 
+## v2026.12.1 - 2026-12-01
+
 - Build against vscp v26.12.1.3 (was d75d4f5c6)
 - Mongoose updated to the latest version
 - Build against the latest vscp master (d75d4f5c6)
