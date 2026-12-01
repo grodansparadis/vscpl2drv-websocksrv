@@ -79,9 +79,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        # Linux on the oldest supported Ubuntu, so the .deb also runs on
+        # Debian 12 and Ubuntu 22.04/24.04 (ubuntu-latest needs a newer glibc)
+        os: [ubuntu-22.04, windows-latest, macos-latest]
         include:
-          - os: ubuntu-latest
+          - os: ubuntu-22.04
             triplet: x64-linux
             generator: "Unix Makefiles"
             package_manager: "apt"
@@ -587,33 +589,27 @@ jobs:
       shell: bash
       run: |
         bash "${GITHUB_WORKSPACE//\\//}/.github/scripts/write-sha256sums.sh" "SHA256SUMS-vscpl2drv-websocksrv-${{ needs.version.outputs.version_short }}-${{ matrix.os }}-${{ matrix.triplet }}" <<'SHA256SUMS_PATTERNS'
-        ${{github.workspace}}/build/**/*.so
-        ${{github.workspace}}/build/**/*.dylib
-        ${{github.workspace}}/build/**/*.dll
-        ${{github.workspace}}/build/**/*.exe
-        ${{github.workspace}}/build/**/*.deb
-        ${{github.workspace}}/build/**/*.rpm
-        ${{github.workspace}}/build/**/*.tar.gz
-        ${{github.workspace}}/build/**/*.tgz
-        ${{github.workspace}}/build/**/*.dmg
-        ${{github.workspace}}/build/**/*.zip
+        ${{github.workspace}}/build/*.exe
+        ${{github.workspace}}/build/*.deb
+        ${{github.workspace}}/build/*.rpm
+        ${{github.workspace}}/build/*.tar.gz
+        ${{github.workspace}}/build/*.dmg
+        ${{github.workspace}}/build/*.zip
         SHA256SUMS_PATTERNS
 
     - name: Upload artifacts
       uses: actions/upload-artifact@v7
       with:
         name: vscpl2drv-websocksrv-${{ needs.version.outputs.version_short }}-${{ matrix.os }}-${{ matrix.triplet }}
+        # Only the packages CPack wrote at the top of build/ (not its staging
+        # folders, or downloads in _deps: they made the macOS artifact 21 GB)
         path: |
-          ${{github.workspace}}/build/**/*.so
-          ${{github.workspace}}/build/**/*.dylib
-          ${{github.workspace}}/build/**/*.dll
-          ${{github.workspace}}/build/**/*.exe
-          ${{github.workspace}}/build/**/*.deb
-          ${{github.workspace}}/build/**/*.rpm
-          ${{github.workspace}}/build/**/*.tar.gz
-          ${{github.workspace}}/build/**/*.tgz
-          ${{github.workspace}}/build/**/*.dmg
-          ${{github.workspace}}/build/**/*.zip
+          ${{github.workspace}}/build/*.exe
+          ${{github.workspace}}/build/*.deb
+          ${{github.workspace}}/build/*.rpm
+          ${{github.workspace}}/build/*.tar.gz
+          ${{github.workspace}}/build/*.dmg
+          ${{github.workspace}}/build/*.zip
           ${{ steps.sha256sums_585.outputs.file }}
         retention-days: 30
         if-no-files-found: error
@@ -652,12 +648,14 @@ jobs:
             export DEBIAN_FRONTEND=noninteractive
             apt-get update
             apt-get install -y --no-install-recommends \
-              build-essential ca-certificates cmake git pkg-config \
+              build-essential ca-certificates cmake git pkg-config file dpkg-dev \
               libexpat1-dev libssl-dev libsodium-dev
             cmake -S . -B build-rpi \
               -DCMAKE_BUILD_TYPE=Release \
               -DCMAKE_INSTALL_PREFIX=/usr
             cmake --build build-rpi --config Release --parallel 2
+            cd build-rpi
+            cpack -G DEB
           '
 
     - name: Write SHA256SUMS
@@ -666,10 +664,7 @@ jobs:
       shell: bash
       run: |
         bash "${GITHUB_WORKSPACE//\\//}/.github/scripts/write-sha256sums.sh" "SHA256SUMS-vscpl2drv-websocksrv-${{ needs.version.outputs.version_short }}-${{ matrix.name }}" <<'SHA256SUMS_PATTERNS'
-        ${{ github.workspace }}/build-rpi/**/*.so
-        ${{ github.workspace }}/build-rpi/**/*.dylib
-        ${{ github.workspace }}/build-rpi/**/*.dll
-        ${{ github.workspace }}/build-rpi/**/*.exe
+        ${{ github.workspace }}/build-rpi/*.deb
         SHA256SUMS_PATTERNS
 
     - name: Upload Raspberry Pi artifacts
@@ -677,10 +672,7 @@ jobs:
       with:
         name: vscpl2drv-websocksrv-${{ needs.version.outputs.version_short }}-${{ matrix.name }}
         path: |
-          ${{ github.workspace }}/build-rpi/**/*.so
-          ${{ github.workspace }}/build-rpi/**/*.dylib
-          ${{ github.workspace }}/build-rpi/**/*.dll
-          ${{ github.workspace }}/build-rpi/**/*.exe
+          ${{ github.workspace }}/build-rpi/*.deb
           ${{ steps.sha256sums_645.outputs.file }}
         retention-days: 30
         if-no-files-found: error
@@ -690,6 +682,8 @@ jobs:
     if: startsWith(github.ref, 'refs/tags/')
     needs: [version, build, raspberry-pi]
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # Upload the packages to the release
     steps:
     - name: Download all artifacts
       uses: actions/download-artifact@v8
