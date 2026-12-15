@@ -8,3 +8,5 @@
 * [Useful links](./links.md)
 * [Self signed server certificates](./self_signed_server_certificates.md)
 * [Document History](./history.md)
+* [Whole manual (print)](print.md)
+* [Manual as PDF](https://github.com/grodansparadis/vscpl2drv-websocksrv/releases/download/docs-latest/vscpl2drv-websocksrv.pdf)

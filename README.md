@@ -64,3 +64,10 @@ The driver includes third-party code under its own licenses:
 | [mustache](https://github.com/kainjow/Mustache) | Boost Software License 1.0 |
 
 At run time the driver links OpenSSL and expat from the system.
+
+## Manual as PDF
+
+The whole manual is available as a PDF:
+[vscpl2drv-websocksrv.pdf](https://github.com/grodansparadis/vscpl2drv-websocksrv/releases/download/docs-latest/vscpl2drv-websocksrv.pdf) (latest, made from the docs on main).
+Every release includes the PDF manual of its own version, made by the
+**PDF manual** workflow; see [docs/tools/README.md](docs/tools/README.md).
