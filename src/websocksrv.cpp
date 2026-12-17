@@ -4072,7 +4072,7 @@ websocksrv_event_handler(struct mg_connection *conn, int mgev, void *ev_data)
       return;
     }
 
-    spdlog::debug("Send message (all clients): %.*s", (int) data->len, data->buf);
+    spdlog::debug("Send event to all clients: class={} type={}", pev->vscp_class, pev->vscp_type);
 
     // Traverse over all connections
     for (struct mg_connection *wc = conn->mgr->conns; wc != NULL; wc = wc->next) {

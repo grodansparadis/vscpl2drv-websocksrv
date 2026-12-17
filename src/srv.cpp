@@ -296,7 +296,7 @@ websockListenThread(void* pData)
                                       tcpipClientThread,
                                       pClientObj))) {
               spdlog::error("[websocket srv] -- Failed to run client "
-                            "websocket client thread. error=%d",
+                            "websocket client thread. error={}",
                             err);
               delete pClientObj;
               stcp_close_connection(conn);
