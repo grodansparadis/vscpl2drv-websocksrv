@@ -7,6 +7,8 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 ## Unreleased
 
+## v2026.12.14 - 2026-12-23
+
 - Docs: install with apt from the VSCP apt repository, https://apt.vscp.org
 - Replaced the external README logo with a locally included, attributed VSCP logo.
 - macOS: no .dmg any more (it came out empty); the .tar.gz is the macOS package
