@@ -9,6 +9,8 @@
 
 <img src="./logo.png" width="100">
 
+**Documentation:** <https://grodansparadis.github.io/vscpl2drv-websocksrv/>
+
 
   * **Available for**: Linux (Including Raspberry Pi 32/64-bit), Windows, MacOS
   * **Driver Linux**: libvscpl2drv-websocksrv.so
