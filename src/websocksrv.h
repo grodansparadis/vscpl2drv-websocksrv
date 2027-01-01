@@ -2,7 +2,7 @@
 //
 // This file is part of the VSCP (https://www.vscp.org)
 //
-// Copyright © 2000-2026 Ake Hedman, Grodans Paradis AB
+// Copyright © 2000-2027 Ake Hedman, Grodans Paradis AB
 // <info@grodansparadis.com>
 //
 // This program is free software; you can redistribute it and/or modify
@@ -72,7 +72,7 @@ using json = nlohmann::json;
 // Maximum number of events in a client queue
 const uint16_t MAX_ITEMS_IN_QUEUE = 32000;
 
-#define DRIVER_COPYRIGHT "Copyright © 2000-2026 Ake Hedman, the VSCP Project, https://www.vscp.org"
+#define DRIVER_COPYRIGHT "Copyright © 2000-2027 Ake Hedman, the VSCP Project, https://www.vscp.org"
 
 // for convenience
 using json = nlohmann::json;

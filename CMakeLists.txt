@@ -2,7 +2,7 @@
 #
 # Build instructions for VSCP Works.
 #
-# Copyright (c) 2000-2026 Åke Hedman and contributors, the VSCP Project
+# Copyright (c) 2000-2027 Åke Hedman and contributors, the VSCP Project
 #
 # SPDX-License-Identifier: GPL-2.0-only
 #

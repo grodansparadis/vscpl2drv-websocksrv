@@ -1,6 +1,6 @@
 // version.h
 //
-// Copyright (C) 2000-2026 Ake Hedman, the VSCP project
+// Copyright (C) 2000-2027 Ake Hedman, the VSCP project
 // <info@vscp.org>
 //
 // This program is free software; you can redistribute it and/or modify
@@ -31,10 +31,10 @@
 
 
 #define VSCPL2DRV_WEBSOCKSRV_COPYRIGHT                                      \
-    "Copyright (C) 2000-2026 Ake Hedman and contributors, the VSCP project, "                \
+    "Copyright (C) 2000-2027 Ake Hedman and contributors, the VSCP project, "                \
     "https://www.vscp.org"
 #define VSCPL2DRV_WEBSOCKSRV_COPYRIGHT_HTML                                 \
-    "Copyright (C) 2000-2026 Ake Hedman and contributors, <a "                               \
+    "Copyright (C) 2000-2027 Ake Hedman and contributors, <a "                               \
     "href=\"mailto:info@vscp.org\">the VSCP project</a>, <a "               \
     "href=\"https://www.vscp.org\">https://"                                \
     "www.vscp.org</a>"
